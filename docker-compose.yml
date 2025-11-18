@@ -1,0 +1,17 @@
+services:
+  mc-prominence-2-rpg:
+    container_name: mc-prominence-2-rpg
+    image: itzg/minecraft-server:java17
+    environment:
+      EULA: "${EULA}"
+      TYPE: "FABRIC"
+      GENERIC_PACK: "${dl-link}"
+      MEMORY: "${MEMORY}"
+      FABRIC_LOADER_VERSION: "${FABRIC_VERSION}"
+      VERSION: "${MC_VERSION}"
+      DEBUG: "FALSE"
+    ports:
+      - "${PORT}:25565"
+    volumes:
+      - ${prominence_dir}/data:/data
+      - ${prominence_dir}/mods:/data/mods
